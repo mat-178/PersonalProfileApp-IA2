@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Personal Profile App</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap");
+
+            html {
+                min-height: 100%;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                padding: 40px 20px;
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: linear-gradient(135deg, #141e30, #243b55);
+                font-family: "Nunito", sans-serif;
+                color: #fff;
+            }
+
+            .login-box {
+                width: 100%;
+                max-width: 620px;
+                padding: 40px;
+                background: rgba(0, 0, 0, 0.55);
+                box-shadow: 0 15px 25px rgba(0, 0, 0, 0.6);
+                border-radius: 12px;
+                backdrop-filter: blur(8px);
+            }
+
+            .app-badge {
+                text-align: center;
+                font-size: 0.75rem;
+                font-weight: 700;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: #03e9f4;
+                margin-bottom: 6px;
+            }
+
+            .login-box h2 {
+                margin: 0 0 32px;
+                padding: 0;
+                color: #fff;
+                text-align: center;
+                font-size: 1.75rem;
+            }
+
+            .form-row {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            @media (max-width: 540px) {
+                .form-row {
+                    grid-template-columns: 1fr;
+                    gap: 0;
+                }
+            }
+
+            /* Floating Label Inputs */
+            .login-box .user-box {
+                position: relative;
+            }
+
+            .login-box .user-box input {
+                width: 100%;
+                padding: 10px 0;
+                font-size: 16px;
+                font-family: "Nunito", sans-serif;
+                color: #fff;
+                margin-bottom: 30px;
+                border: none;
+                border-bottom: 1px solid #fff;
+                outline: none;
+                background: transparent;
+            }
+
+            .login-box .user-box label {
+                position: absolute;
+                top: 0;
+                left: 0;
+                padding: 10px 0;
+                font-size: 16px;
+                color: rgba(255, 255, 255, 0.8);
+                pointer-events: none;
+                transition: 0.4s;
+            }
+
+            .login-box .user-box input:focus ~ label,
+            .login-box .user-box input:valid ~ label {
+                top: -20px;
+                left: 0;
+                color: #03e9f4;
+                font-size: 12px;
+            }
+
+            .login-box .user-box input:focus {
+                border-bottom-color: #03e9f4;
+            }
+
+            /* Programme, Hobbies & Intro Sections */
+            .field-group {
+                margin-bottom: 24px;
+            }
+
+            .field-label {
+                display: block;
+                font-size: 13px;
+                font-weight: 600;
+                color: #03e9f4;
+                margin-bottom: 8px;
+                letter-spacing: 0.5px;
+            }
+
+            select,
+            textarea {
+                width: 100%;
+                padding: 11px 14px;
+                font-size: 15px;
+                font-family: "Nunito", sans-serif;
+                color: #fff;
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba(255, 255, 255, 0.35);
+                border-radius: 8px;
+                outline: none;
+                transition: border-color 0.3s, box-shadow 0.3s;
+            }
+
+            select option {
+                background: #1a2639;
+                color: #fff;
+            }
+
+            select:focus,
+            textarea:focus {
+                border-color: #03e9f4;
+                box-shadow: 0 0 8px rgba(3, 233, 244, 0.3);
+            }
+
+            textarea {
+                resize: vertical;
+                min-height: 90px;
+            }
+
+            /* Hobbies Grid */
+            .hobbies-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            @media (max-width: 540px) {
+                .hobbies-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+
+            .hobby-item {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 8px 12px;
+                background: rgba(255, 255, 255, 0.07);
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                border-radius: 8px;
+                font-size: 0.9rem;
+                color: #fff;
+                cursor: pointer;
+                transition: border-color 0.25s, background 0.25s;
+                user-select: none;
+            }
+
+            .hobby-item:hover {
+                border-color: #03e9f4;
+                background: rgba(3, 233, 244, 0.12);
+            }
+
+            .hobby-item input[type="checkbox"] {
+                accent-color: #03e9f4;
+                width: 16px;
+                height: 16px;
+                margin: 0;
+                cursor: pointer;
+            }
+
+            .submit-wrapper {
+                margin-top: 28px;
+                text-align: center;
+            }
+
+            /* Animated Submit Button */
+            button.expand {
+                --button-height: 48px;
+                overflow: hidden;
+                outline: none;
+                background-color: rgba(3, 233, 244, 0.12);
+                border-radius: 10px;
+                padding: 12px 32px;
+                font-size: 1.05em;
+                font-weight: 700;
+                letter-spacing: 1px;
+                border: 1.5px solid #03e9f4;
+                color: #03e9f4;
+                font-family: "Nunito", sans-serif;
+                cursor: pointer;
+                position: relative;
+                transition: padding 0.3s, background-color 0.3s, color 0.3s, box-shadow 0.3s;
+            }
+
+            button.expand:hover {
+                background-color: #03e9f4;
+                color: #141e30;
+                box-shadow: 0 0 15px rgba(3, 233, 244, 0.6);
+            }
+
+            .expand-icon {
+                --icon-size: 10px;
+                position: absolute;
+                top: 0;
+                right: 0;
+                height: var(--button-height);
+                width: var(--button-height);
+                border-left: 1px solid rgba(20, 30, 48, 0.3);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                transform: translateX(calc(var(--button-height) + 1px));
+                transition: transform 0.3s;
+            }
+
+            .expand-icon > svg {
+                height: var(--icon-size);
+                width: var(--icon-size);
+                transform: scale(1.5);
+                transition: transform 0.3s;
+            }
+
+            .expand-icon > svg.first {
+                fill: #141e30;
+            }
+
+            .expand-icon > svg.second {
+                display: none;
+                transform: scale(0) translateY(50px);
+                transition: transform 0.3s;
+            }
+
+            .expand-icon > svg.second path {
+                stroke: #141e30;
+            }
+
+            button.expand:hover,
+            button.expand.loading {
+                padding-right: calc(32px + var(--button-height));
+            }
+
+            button.expand.loading {
+                background-color: #03e9f4;
+                color: #141e30;
+            }
+
+            button.expand:hover > .expand-icon,
+            button.expand.loading > .expand-icon {
+                transform: translateX(0);
+                transition: transform 0.3s 0.05s;
+            }
+
+            button.expand.loading > .expand-icon > svg {
+                transform: scale(0);
+            }
+
+            @keyframes rotate {
+                0% {
+                    transform: scale(0.3) rotateZ(0deg);
+                }
+                100% {
+                    transform: scale(0.3) rotateZ(360deg);
+                }
+            }
+
+            .loader {
+                --loader-size: 52px;
+                height: var(--loader-size);
+                width: var(--loader-size);
+                border: 4px solid #141e30;
+                border-left-color: transparent;
+                border-right-color: transparent;
+                background-color: transparent;
+                border-radius: 50%;
+                animation: rotate 1.5s linear infinite;
+                position: absolute;
+                right: 0;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 1s 0.3s;
+            }
+
+            button.expand.loading > span > span.loader {
+                opacity: 1;
+            }
+
+            button.expand.loaded > span > span.loader {
+                opacity: 0 !important;
+            }
+
+            button.expand.loaded > .expand-icon > svg.first {
+                display: none;
+            }
+
+            button.expand.loaded > .expand-icon > svg.second {
+                display: block;
+            }
+
+            button.expand.finished > .expand-icon > svg.second {
+                transform: scale(1.5) translateY(0px);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="login-box">
+            <div class="app-badge">Personal Profile Application</div>
+            <h2>Personal Profile Form</h2>
+            
+            <form id="profileForm" action="ProfileServlet" method="post"> 
+            
+                <div class="user-box">
+                    <input type="text" id="name" name="name" required>
+                    <label for="name">Name</label>
+                </div>
+                
+                <div class="form-row">
+                    <div class="user-box">
+                        <input type="text" id="studentId" name="studentId" required>
+                        <label for="studentId">Student ID</label>
+                    </div>
+                    
+                    <div class="user-box">
+                        <input type="text" id="email" name="email" required>
+                        <label for="email">Email</label>
+                    </div>
+                </div>
+                
+                <div class="field-group">
+                    <label class="field-label" for="programme">Programme</label>
+                    <select id="programme" name="programme" required>
+                        <option value="" disabled selected>-- Select Programme --</option>
+                        <option value="Bachelor of Information Technology (Hons.)">Bachelor of Information Technology (Hons.)</option>
+                        <option value="Bachelor of Computer Science (Hons.)">Bachelor of Computer Science (Hons.)</option>
+                        <option value="Bachelor of Information Systems (Hons.)">Bachelor of Information Systems (Hons.)</option>
+                        <option value="Bachelor of Multimedia Computing (Hons.)">Bachelor of Multimedia Computing (Hons.)</option>
+                    </select>
+                </div>
+                
+                <div class="field-group">
+                    <label class="field-label">Hobbies</label>
+                    <div class="hobbies-grid">
+                        <label class="hobby-item"><input type="checkbox" name="hobbies" value="Reading"> Reading</label>
+                        <label class="hobby-item"><input type="checkbox" name="hobbies" value="Hiking"> Hiking</label>
+                        <label class="hobby-item"><input type="checkbox" name="hobbies" value="Gaming"> Gaming</label>
+                        <label class="hobby-item"><input type="checkbox" name="hobbies" value="Movies"> Movies</label>
+                        <label class="hobby-item"><input type="checkbox" name="hobbies" value="Musics"> Musics</label>
+                        <label class="hobby-item"><input type="checkbox" name="hobbies" value="Camping"> Camping</label>
+                        <label class="hobby-item"><input type="checkbox" name="hobbies" value="Photography"> Photography</label>
+                        <label class="hobby-item"><input type="checkbox" name="hobbies" value="Traveling"> Traveling</label>
+                        <label class="hobby-item"><input type="checkbox" name="hobbies" value="Cooking"> Cooking</label>
+                        <label class="hobby-item"><input type="checkbox" name="hobbies" value="DayDreaming"> Day Dreaming</label>
+                    </div>
+                </div>
+                
+                <div class="field-group">
+                    <label class="field-label" for="intro">Self Introduction</label>
+                    <textarea id="intro" name="intro" rows="4" cols="40" placeholder="Write a short introduction about yourself..."></textarea>
+                </div>
+
+                <div class="submit-wrapper">
+                    <main>
+                        <button type="submit" class="expand">
+                            Submit
+                            <span class="expand-icon expand-hover">
+                                <svg class="first" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" version="1.1">
+                                    <path d="M8.489 31.975c-0.271 0-0.549-0.107-0.757-0.316-0.417-0.417-0.417-1.098 0-1.515l14.258-14.264-14.050-14.050c-0.417-0.417-0.417-1.098 0-1.515s1.098-0.417 1.515 0l14.807 14.807c0.417 0.417 0.417 1.098 0 1.515l-15.015 15.022c-0.208 0.208-0.486 0.316-0.757 0.316z" />
+                                </svg>
+                                <span class="loader"></span>
+                                <svg class="second" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" fill="none">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 5L8 15l-5-4" />
+                                </svg>
+                            </span>
+                        </button>
+                    </main>
+                </div>
+                
+            </form>
+        </div>
+
+        <script>
+            document.querySelector("button.expand").addEventListener(
+                "click",
+                function (e) {
+                    const form = document.getElementById("profileForm");
+                    if (!form.checkValidity()) {
+                        return;
+                    }
+
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const button = e.currentTarget;
+                    button.classList.add("loading");
+                    button.disabled = true;
+                    setTimeout(() => {
+                        button.classList.add("loaded");
+                        setTimeout(() => {
+                            button.classList.add("finished");
+                            setTimeout(() => {
+                                form.submit();
+                            }, 800);
+                        }, 700);
+                    }, 1500);
+                },
+                false
+            );
+        </script>
+        
+    </body>
+</html>
