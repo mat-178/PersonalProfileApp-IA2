@@ -1,4 +1,6 @@
-# PersonalProfileApp
+# PersonalProfileApp (Individual Assignment 2)
+
+KAMIL (2026521325)
 
 A Java Web application built using Java Servlets, JSP, and Apache Derby (Java DB) via JDBC for managing student profile records.
 
